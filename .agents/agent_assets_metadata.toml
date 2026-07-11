@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "_6-AiDw4jXPvMCCO1dGEe"
+uri = "file://attached_assets/hero-bg.png"
+type = "image"
+title = "Hero background car"
+
+[[generated]]
+id = "W16o3XEnKeoGrDjUW2AuS"
+uri = "file://attached_assets/about-port.png"
+type = "image"
+title = "About section port"
+
+[[generated]]
+id = "FPKQes9gFmrbZhgV-MEHk"
+uri = "file://attached_assets/events-expo.png"
+type = "image"
+title = "Events expo"
+
+[[generated]]
+id = "H7VrGZesAI7ZcqxrAalHj"
+uri = "file://attached_assets/events-ship.png"
+type = "image"
+title = "Events ship load"
+
+[[generated]]
+id = "1iF6f5qQpLeKXU4oka-R_"
+uri = "file://attached_assets/generated_images/sleek_black_luxury_sedan_35fc.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Xq3XX3_D5d0uwurLqK3x7"
+uri = "file://attached_assets/generated_images/professional_car_export_team_707e.png"
+type = "image"
+title = "generated_image"
