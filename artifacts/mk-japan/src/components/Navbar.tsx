@@ -1,29 +1,34 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import logo from "@assets/mk-japan-logo.png";
 
 const navLinks = [
-  { name: "Home", href: "#hero" },
-  { name: "About Us", href: "#about" },
-  { name: "Our Services", href: "#services" },
-  { name: "Careers", href: "#careers" },
-  { name: "Testimonials", href: "#testimonials" },
-  { name: "Events", href: "#events" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about" },
+  { name: "Our Services", href: "/services" },
+  { name: "Careers", href: "/careers" },
+  { name: "Testimonials", href: "/testimonials" },
+  { name: "Events", href: "/events" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location]);
 
   return (
     <header
@@ -32,27 +37,31 @@ export default function Navbar() {
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="#hero" className="flex items-center gap-3 relative z-10">
+        <Link href="/" className="flex items-center gap-3 relative z-10">
           <img src={logo} alt="MK Japan Logo" className="h-10 w-auto object-contain" />
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-white/80 hover:text-secondary transition-colors uppercase tracking-wider"
+              className={`text-sm font-medium uppercase tracking-wider transition-colors ${
+                location === link.href
+                  ? "text-secondary"
+                  : "text-white/80 hover:text-secondary"
+              }`}
             >
               {link.name}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="bg-primary hover:bg-secondary text-white px-6 py-2.5 rounded-sm text-sm font-bold uppercase tracking-wider transition-colors border border-white/10"
           >
             Book Now
-          </a>
+          </Link>
         </nav>
 
         {/* Mobile Toggle */}
@@ -73,15 +82,22 @@ export default function Navbar() {
               className="absolute top-0 left-0 right-0 bg-background/95 backdrop-blur-xl h-screen flex flex-col items-center justify-center gap-8 md:hidden"
             >
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-xl font-bold text-white hover:text-secondary transition-colors uppercase tracking-wider"
+                  className={`text-xl font-bold uppercase tracking-wider transition-colors ${
+                    location === link.href ? "text-secondary" : "text-white hover:text-secondary"
+                  }`}
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
+              <Link
+                href="/contact"
+                className="bg-secondary text-white px-8 py-3 rounded-sm text-sm font-bold uppercase tracking-wider"
+              >
+                Book Now
+              </Link>
             </motion.div>
           )}
         </AnimatePresence>
