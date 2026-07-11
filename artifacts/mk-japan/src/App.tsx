@@ -17,7 +17,7 @@ const queryClient = new QueryClient();
 
 function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen w-full bg-background text-foreground dark selection:bg-secondary selection:text-white">
+    <div className="min-h-screen w-full bg-background text-foreground">
       <Navbar />
       <main>{children}</main>
       <Footer />
